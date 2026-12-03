@@ -1,49 +1,34 @@
 
 from source.agent import agent
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
-
-print("LangSmith Configuration:")
-
-print(
-    "Tracing Enabled:",
-    os.getenv("LANGSMITH_TRACING")
-)
-
-print(
-    "API Key Configured:",
-    bool(os.getenv("LANGSMITH_API_KEY"))
-)
-
-print(
-    "Project Name:",
-    os.getenv("LANGSMITH_PROJECT")
-)
-
-user_question = """
-Investigate high memory usage on linux-server-01
-and suggest solutions.
-"""
-
-result = agent.invoke(
-    {
-        "messages": [
-            ("user", user_question)
-        ]
-    },
-    config={
-        "run_name": "Linux Server Troubleshooting",
-        "tags": ["day-1", "it-operations"],
-        "metadata": {
-            "environment": "learning",
-            "server": "linux-server-01"
-        }
+# Create a conversation ID
+config = {
+    "configurable": {
+        "thread_id": "server-support-001"
     }
-)
+}
 
-final_answer = result["messages"][-1].content
+print("================================")
+print("AI IT OPERATIONS ASSISTANT")
+print("================================")
 
-print("\n========== FINAL REPORT ==========")
-print(final_answer)
+while True:
+
+    user_question = input("\nYou: ")
+
+    if user_question.lower() == "exit":
+        print("Conversation ended.")
+        break
+
+    # Execute agent with memory
+    result = agent.invoke(
+        {
+            "messages": [
+                ("user", user_question)
+            ]
+        },
+        config=config
+    )
+
+    # Display final response
+    print("\nAI:", result["messages"][-1].content)

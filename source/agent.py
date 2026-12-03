@@ -1,6 +1,9 @@
 
 from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.checkpoint.memory import InMemorySaver
+
+
 
 from langchain_core.messages import SystemMessage
 
@@ -82,8 +85,13 @@ builder.add_conditional_edges(
 builder.add_edge("tools", "agent")
 
 
-# 8. Compile graph
-agent = builder.compile()
+# Create in-memory checkpoint storage
+memory = InMemorySaver()
+
+# Compile agent with memory
+agent = builder.compile(
+    checkpointer=memory
+)
 
 
 print("LangGraph Agent initialized successfully!")
